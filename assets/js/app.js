@@ -1,5 +1,5 @@
 // Application logic only. Store settings and interface copy are loaded from JSON.
-const ASSET_VERSION = "20261206183000";
+const ASSET_VERSION = "20261206190000";
 const DATA_URLS = {
   config: `data/store-config.json?v=${ASSET_VERSION}`,
   translations: `data/translations.json?v=${ASSET_VERSION}`,
@@ -45,7 +45,7 @@ const formatPrice = (price) => new Intl.NumberFormat(
 
 function applyTranslations() {
   document.documentElement.lang = currentLanguage;
-  document.title = t("documentTitle");
+  document.title = t("documentTitle", { store: storeConfig.store.name });
   document.getElementById("metaDescription").content = t("metaDescription");
 
   document.querySelectorAll("[data-i18n]").forEach((element) => {
@@ -137,7 +137,7 @@ function orderOnWhatsApp(product) {
     alert(t("whatsappNotConfigured"));
     return;
   }
-  const message = t("whatsappMessage", { product: productText(product, "name") });
+  const message = storeConfig.commerce.whatsappMessage[currentLanguage].replace("{product}", productText(product, "name"));
   const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
