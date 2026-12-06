@@ -1,3 +1,6 @@
+// Samakan ASSET_VERSION dengan versi pada index.html setiap rilis.
+const ASSET_VERSION = "20261206034600";
+
 const STORE_CONFIG = {
   whatsappNumber: "628xxxxxxxxxx", // Ganti dengan nomor WhatsApp toko, format internasional tanpa tanda +.
   productsPerPage: 6
@@ -129,7 +132,7 @@ function renderProducts() {
 async function init() {
   document.getElementById("year").textContent = new Date().getFullYear();
   try {
-    const response = await fetch("data/products.json");
+    const response = await fetch(`data/products.json?v=${ASSET_VERSION}`);
     if (!response.ok) throw new Error("Gagal mengambil data produk.");
     const data = await response.json();
     products = Array.isArray(data.products) ? data.products : [];
