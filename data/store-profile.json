@@ -1,0 +1,67 @@
+{
+  "name": {
+    "id": "Ruang Jual",
+    "en": "Ruang Jual"
+  },
+  "tagline": {
+    "id": "Tempat menemukan pilihan yang tepat.",
+    "en": "A place to find the right choice."
+  },
+  "description": {
+    "id": "Kami menghadirkan produk pilihan dengan informasi yang jelas dan proses pemesanan yang praktis. Silakan jelajahi katalog dan hubungi kami jika membutuhkan bantuan.",
+    "en": "We bring you selected products with clear information and a convenient ordering process. Browse our catalog and contact us if you need assistance."
+  },
+  "address": {
+    "id": "Jl. Contoh No. 123, Manado, Sulawesi Utara (ganti dengan alamat toko sebenarnya)",
+    "en": "123 Example Street, Manado, North Sulawesi (replace with the actual store address)"
+  },
+  "phone": "+62 812-0000-0000",
+  "email": "halo@example.com",
+  "openingHours": [
+    {
+      "days": {
+        "id": "Senin–Jumat",
+        "en": "Monday–Friday"
+      },
+      "hours": {
+        "id": "09.00–17.00",
+        "en": "9:00 AM–5:00 PM"
+      }
+    },
+    {
+      "days": {
+        "id": "Sabtu",
+        "en": "Saturday"
+      },
+      "hours": {
+        "id": "09.00–14.00",
+        "en": "9:00 AM–2:00 PM"
+      }
+    },
+    {
+      "days": {
+        "id": "Minggu & hari libur",
+        "en": "Sunday & public holidays"
+      },
+      "hours": {
+        "id": "Tutup",
+        "en": "Closed"
+      }
+    }
+  ],
+  "socialLinks": [
+    {
+      "label": {
+        "id": "Instagram",
+        "en": "Instagram"
+      },
+      "url": ""
+    }
+  ],
+  "map": {
+    "enabled": false,
+    "query": "Jl. Contoh No. 123, Manado, Sulawesi Utara, Indonesia",
+    "zoom": 15,
+    "defaultLayer": "roadmap"
+  }
+}
