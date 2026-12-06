@@ -25,15 +25,6 @@ Kemudian buka http://localhost:8000.
 
 Edit `STORE_CONFIG.whatsappNumber` pada `assets/js/app.js`:
 
-```js
-const STORE_CONFIG = {
-  whatsappNumber: "6281234567890",
-  productsPerPage: 6
-};
-```
-
-Gunakan format nomor internasional tanpa tanda `+`, spasi, atau tanda baca. Ganti nomor contoh dengan nomor WhatsApp toko yang sebenarnya.
-
 ## Mengubah katalog
 
 Edit `data/products.json`. Setiap produk memiliki:
@@ -44,7 +35,7 @@ Edit `data/products.json`. Setiap produk memiliki:
 - `description`: deskripsi singkat
 - `price`: harga dalam rupiah (angka)
 - `thumbnail`: URL gambar kartu
-- `image`: URL gambar resolusi besar untuk dialog
+- `image`: URL gambar resolusi besar untuk dialog\n- `i18n.en`: nama, deskripsi, dan kategori terjemahan bahasa Inggris
 
 Data yang ada saat ini hanya contoh/dummy. Ganti dengan data dan foto produk milik toko sebelum digunakan.
 
