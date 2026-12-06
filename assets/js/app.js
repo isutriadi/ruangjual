@@ -1,5 +1,5 @@
 // Samakan ASSET_VERSION dengan versi pada index.html setiap rilis.
-const ASSET_VERSION = "20261206034600";
+const ASSET_VERSION = "20261206153400";
 
 const STORE_CONFIG = {
   whatsappNumber: "628xxxxxxxxxx", // Ganti dengan nomor WhatsApp toko, format internasional tanpa tanda +.
@@ -8,12 +8,16 @@ const STORE_CONFIG = {
 
 const productGrid = document.getElementById("productGrid");
 const pagination = document.getElementById("pagination");
-const productCount = document.getElementById("productCount");\nconst productSearch = document.getElementById("productSearch");\nconst categoryFilter = document.getElementById("categoryFilter");
+const productCount = document.getElementById("productCount");
+const productSearch = document.getElementById("productSearch");
+const categoryFilter = document.getElementById("categoryFilter");\nconst productSearch = document.getElementById("productSearch");\nconst categoryFilter = document.getElementById("categoryFilter");
 const imageDialog = document.getElementById("imageDialog");
 const dialogImage = document.getElementById("dialogImage");
 const dialogName = document.getElementById("dialogName");
 let products = [];
-let currentPage = 1;\nlet searchQuery = "";\nlet selectedCategory = "";
+let currentPage = 1;
+let searchQuery = "";
+let selectedCategory = "";\nlet searchQuery = "";\nlet selectedCategory = "";
 
 const formatPrice = (price) => new Intl.NumberFormat("id-ID", {
   style: "currency", currency: "IDR", maximumFractionDigits: 0
@@ -111,8 +115,40 @@ function renderPagination(totalPages) {
   addButton("→", currentPage + 1, currentPage === totalPages);
 }
 
+function getFilteredProducts() {
+  const query = searchQuery.trim().toLocaleLowerCase("id");
+  return products.filter((product) => {
+    const title = String(product.name || "").toLocaleLowerCase("id");
+    const description = String(product.description || "").toLocaleLowerCase("id");
+    const matchesText = !query || title.includes(query) || description.includes(query);
+    const matchesCategory = !selectedCategory || product.category === selectedCategory;
+    return matchesText && matchesCategory;
+  });
+}
+
+function populateCategoryFilter() {
+  const categories = [...new Set(products
+    .map((product) => String(product.category || "").trim())
+    .filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "id"));
+
+  categoryFilter.replaceChildren();
+  const allOption = document.createElement("option");
+  allOption.value = "";
+  allOption.textContent = "Semua kategori";
+  categoryFilter.append(allOption);
+
+  categories.forEach((category) => {
+    const option = document.createElement("option");
+    option.value = category;
+    option.textContent = category;
+    categoryFilter.append(option);
+  });
+}
+
 function renderProducts() {
-  const totalPages = Math.ceil(products.length / STORE_CONFIG.productsPerPage);
+  const filteredProducts = getFilteredProducts();
+  const totalPages = Math.ceil(filteredProducts.length / STORE_CONFIG.productsPerPage);
   currentPage = Math.min(currentPage, Math.max(totalPages, 1));
   const start = (currentPage - 1) * STORE_CONFIG.productsPerPage;
   const visibleProducts = filteredProducts.slice(start, start + STORE_CONFIG.productsPerPage);
@@ -120,7 +156,7 @@ function renderProducts() {
   if (!visibleProducts.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "Belum ada produk yang ditampilkan.";
+    empty.textContent = "Tidak ada produk yang cocok. Coba kata kunci atau kategori lain.";
     productGrid.append(empty);
   } else {
     visibleProducts.forEach((product) => productGrid.append(createProductCard(product)));
@@ -136,6 +172,7 @@ async function init() {
     if (!response.ok) throw new Error("Gagal mengambil data produk.");
     const data = await response.json();
     products = Array.isArray(data.products) ? data.products : [];
+    populateCategoryFilter();
     renderProducts();
   } catch (error) {
     productGrid.innerHTML = '<div class="empty-state">Data produk belum dapat dimuat. Jalankan website melalui web server lokal, bukan membuka file HTML secara langsung.</div>';
@@ -143,6 +180,17 @@ async function init() {
     console.error(error);
   }
 }
+
+productSearch.addEventListener("input", () => {
+  searchQuery = productSearch.value;
+  currentPage = 1;
+  renderProducts();
+});
+categoryFilter.addEventListener("change", () => {
+  selectedCategory = categoryFilter.value;
+  currentPage = 1;
+  renderProducts();
+});
 
 productSearch.addEventListener("input", () => {
   searchQuery = productSearch.value;
