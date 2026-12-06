@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206170000">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206174500">
 </head>
 <body>
   <header class="site-header">
@@ -55,7 +55,10 @@
       <div class="catalog-filters" role="search" aria-label="Filter katalog produk">
         <div class="search-field">
           <label for="productSearch">Cari produk</label>
-          <input id="productSearch" type="search" placeholder="Cari berdasarkan judul atau deskripsi…" autocomplete="off">
+          <div class="search-control">
+            <input id="productSearch" type="search" placeholder="Cari berdasarkan judul atau deskripsi…" autocomplete="off">
+            <button class="search-clear" id="clearSearch" type="button" aria-label="Bersihkan pencarian" title="Bersihkan pencarian" hidden>×</button>
+          </div>
         </div>
         <div class="category-field">
           <label for="categoryFilter">Kategori</label>
@@ -89,6 +92,6 @@
     <button class="dialog-close" id="dialogClose" aria-label="Tutup pratinjau">×</button>
     <div class="dialog-image-wrap"><img id="dialogImage" src="" alt=""><div class="dialog-caption"><span id="dialogName"></span><small>PRATINJAU PRODUK</small></div></div>
   </dialog>
-  <script src="assets/js/app.js?v=20261206170000" defer></script>
+  <script src="assets/js/app.js?v=20261206174500" defer></script>
 </body>
 </html>
