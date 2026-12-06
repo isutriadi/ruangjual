@@ -120,3 +120,39 @@ body { font-size: 10pt; }
 .nav-link {
   font-size: max(10pt, 1em) !important;
 }
+
+
+/* Filter pencarian dan kategori katalog */
+.catalog-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, .42fr);
+  gap: 14px;
+  margin: 0 0 25px;
+}
+.search-field, .category-field { display: flex; flex-direction: column; gap: 8px; }
+.search-field label, .category-field label {
+  color: var(--ink);
+  font-size: 10pt;
+  font-weight: 700;
+}
+.search-field input, .category-field select {
+  width: 100%;
+  min-height: 48px;
+  padding: 0 15px;
+  border: 1px solid #dce7ec;
+  border-radius: 12px;
+  outline: none;
+  color: var(--ink);
+  background: #fff;
+  font: inherit;
+  font-size: 10pt;
+  transition: border-color .2s, box-shadow .2s;
+}
+.search-field input::placeholder { color: #91a0a8; }
+.search-field input:focus, .category-field select:focus {
+  border-color: var(--blue-soft);
+  box-shadow: 0 0 0 3px rgba(77,141,186,.13);
+}
+@media (max-width: 540px) {
+  .catalog-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
+}
