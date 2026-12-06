@@ -1,5 +1,5 @@
 // Samakan ASSET_VERSION dengan versi pada index.html setiap rilis.
-const ASSET_VERSION = "20261206153400";
+const ASSET_VERSION = "20261206170000";
 
 const STORE_CONFIG = {
   whatsappNumber: "628xxxxxxxxxx", // Ganti dengan nomor WhatsApp toko, format internasional tanpa tanda +.
