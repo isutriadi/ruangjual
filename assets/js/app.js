@@ -1,5 +1,5 @@
 // Samakan ASSET_VERSION dengan versi pada index.html setiap rilis.
-const ASSET_VERSION = "20261206170000";
+const ASSET_VERSION = "20261206174500";
 
 const STORE_CONFIG = {
   whatsappNumber: "628xxxxxxxxxx", // Ganti dengan nomor WhatsApp toko, format internasional tanpa tanda +.
@@ -10,6 +10,7 @@ const productGrid = document.getElementById("productGrid");
 const pagination = document.getElementById("pagination");
 const productCount = document.getElementById("productCount");
 const productSearch = document.getElementById("productSearch");
+const clearSearch = document.getElementById("clearSearch");
 const categoryFilter = document.getElementById("categoryFilter");
 const imageDialog = document.getElementById("imageDialog");
 const dialogImage = document.getElementById("dialogImage");
@@ -183,10 +184,18 @@ async function init() {
   }
 }
 
-productSearch.addEventListener("input", () => {
+function updateSearchResults() {
   searchQuery = productSearch.value;
+  clearSearch.hidden = searchQuery.length === 0;
   currentPage = 1;
   renderProducts();
+}
+
+productSearch.addEventListener("input", updateSearchResults);
+clearSearch.addEventListener("click", () => {
+  productSearch.value = "";
+  updateSearchResults();
+  productSearch.focus();
 });
 categoryFilter.addEventListener("change", () => {
   selectedCategory = categoryFilter.value;
