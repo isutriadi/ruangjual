@@ -1,6 +1,6 @@
 {
   "id": {
-    "documentTitle": "Ruang Jual — Temukan Pilihan Favoritmu",
+    "documentTitle": "{store} — Temukan Pilihan Favoritmu",
     "metaDescription": "Temukan produk pilihan dengan mudah dan pesan langsung melalui WhatsApp.",
     "brandAria": "Ruang Jual, beranda",
     "mainNavigation": "Navigasi utama",
@@ -42,10 +42,11 @@
     "dataUnavailable": "Data produk belum dapat dimuat. Jalankan website melalui web server lokal, bukan membuka file HTML secara langsung.",
     "dataUnavailableCount": "Data tidak tersedia",
     "whatsappNotConfigured": "Nomor WhatsApp toko belum diatur. Silakan isi whatsappNumber di data/store-config.json.",
-    "languageLabel": "Bahasa"
+    "languageLabel": "Bahasa",
+    "menuToggle": "Buka navigasi"
   },
   "en": {
-    "documentTitle": "Ruang Jual — Find Your Favorites",
+    "documentTitle": "{store} — Find Your Favorites",
     "metaDescription": "Discover selected products and order directly through WhatsApp.",
     "brandAria": "Ruang Jual, home",
     "mainNavigation": "Main navigation",
@@ -87,6 +88,7 @@
     "dataUnavailable": "Product data could not be loaded. Run the website through a local web server instead of opening the HTML file directly.",
     "dataUnavailableCount": "Data unavailable",
     "whatsappNotConfigured": "The store's WhatsApp number has not been configured. Set whatsappNumber in data/store-config.json.",
-    "languageLabel": "Language"
+    "languageLabel": "Language",
+    "menuToggle": "Open navigation"
   }
 }
