@@ -1,5 +1,5 @@
 // Application logic only. Store settings and interface copy are loaded from JSON.
-const ASSET_VERSION = "20261206191500";
+const ASSET_VERSION = "20261206160000";
 const DATA_URLS = {
   config: `data/store-config.json?v=${ASSET_VERSION}`,
   translations: `data/translations.json?v=${ASSET_VERSION}`,
@@ -291,6 +291,12 @@ menuToggle.addEventListener("click", () => {
   menuToggle.setAttribute("aria-expanded", String(isOpen));
 });
 document.querySelectorAll(".main-nav a").forEach((link) => link.addEventListener("click", () => {
+  document.querySelectorAll(".main-nav a").forEach((item) => {
+    item.classList.remove("active");
+    item.removeAttribute("aria-current");
+  });
+  link.classList.add("active");
+  link.setAttribute("aria-current", "location");
   document.querySelector(".main-nav").classList.remove("open");
   menuToggle.setAttribute("aria-expanded", "false");
 }));
