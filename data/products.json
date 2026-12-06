@@ -1,8 +1,4 @@
 {
-  "store": {
-    "name": "Ruang Jual",
-    "currency": "IDR"
-  },
   "products": [
     {
       "id": 1,
@@ -11,7 +7,14 @@
       "description": "Tas simpel untuk menemani aktivitas sehari-hari.",
       "price": 145000,
       "thumbnail": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Everyday Canvas Bag",
+          "description": "A simple bag for your everyday activities.",
+          "category": "Accessories"
+        }
+      }
     },
     {
       "id": 2,
@@ -20,7 +23,14 @@
       "description": "Botol minum bergaya minimalis untuk dibawa ke mana saja.",
       "price": 89000,
       "thumbnail": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Minimal Water Bottle",
+          "description": "A minimalist water bottle to take anywhere.",
+          "category": "Essentials"
+        }
+      }
     },
     {
       "id": 3,
@@ -29,7 +39,14 @@
       "description": "Sentuhan modern yang membuat meja terasa lebih hidup.",
       "price": 175000,
       "thumbnail": "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1508057198894-247b23fe5ade?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Nordic Desk Clock",
+          "description": "A modern touch that brings your desk to life.",
+          "category": "Decor"
+        }
+      }
     },
     {
       "id": 4,
@@ -38,7 +55,14 @@
       "description": "Teman mendengarkan musik dan fokus sepanjang hari.",
       "price": 325000,
       "thumbnail": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Studio Headphones",
+          "description": "Your companion for music and focus throughout the day.",
+          "category": "Electronics"
+        }
+      }
     },
     {
       "id": 5,
@@ -47,7 +71,14 @@
       "description": "Desain kasual yang nyaman untuk berbagai suasana.",
       "price": 289000,
       "thumbnail": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Daily Sneakers",
+          "description": "A comfortable casual design for every occasion.",
+          "category": "Fashion"
+        }
+      }
     },
     {
       "id": 6,
@@ -56,7 +87,14 @@
       "description": "Cahaya hangat untuk menciptakan suasana yang nyaman.",
       "price": 210000,
       "thumbnail": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Ambient Desk Lamp",
+          "description": "Warm light to create a comfortable atmosphere.",
+          "category": "Decor"
+        }
+      }
     },
     {
       "id": 7,
@@ -65,7 +103,14 @@
       "description": "Abadikan momen dan simpan kenangan dalam bentuk cetak.",
       "price": 799000,
       "thumbnail": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Instant Camera",
+          "description": "Capture moments and keep memories in print.",
+          "category": "Electronics"
+        }
+      }
     },
     {
       "id": 8,
@@ -74,7 +119,14 @@
       "description": "Bingkai klasik untuk melengkapi gaya sehari-hari.",
       "price": 119000,
       "thumbnail": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1511499767150-a48a237f0083?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Classic Glasses",
+          "description": "Classic frames to complete your everyday look.",
+          "category": "Accessories"
+        }
+      }
     },
     {
       "id": 9,
@@ -83,7 +135,14 @@
       "description": "Desain sederhana untuk sudut favorit di rumah.",
       "price": 650000,
       "thumbnail": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Lounge Chair",
+          "description": "A simple design for your favorite corner at home.",
+          "category": "Home"
+        }
+      }
     },
     {
       "id": 10,
@@ -92,7 +151,14 @@
       "description": "Pilihan praktis untuk tampilan santai dan modern.",
       "price": 359000,
       "thumbnail": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1525966222134-fcfa99b8ae77?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Urban Shoes",
+          "description": "A practical choice for a relaxed, modern look.",
+          "category": "Fashion"
+        }
+      }
     },
     {
       "id": 11,
@@ -101,7 +167,14 @@
       "description": "Cangkir keramik untuk ritual kopi atau teh harian.",
       "price": 75000,
       "thumbnail": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1514228742587-6b1558fcca3d?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Ceramic Mug",
+          "description": "A ceramic mug for your daily coffee or tea ritual.",
+          "category": "Essentials"
+        }
+      }
     },
     {
       "id": 12,
@@ -110,7 +183,14 @@
       "description": "Ruang penyimpanan lega untuk kerja dan perjalanan.",
       "price": 275000,
       "thumbnail": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=700&q=85",
-      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1600&q=90"
+      "image": "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=1600&q=90",
+      "i18n": {
+        "en": {
+          "name": "Explorer Backpack",
+          "description": "Spacious storage for work and travel.",
+          "category": "Accessories"
+        }
+      }
     }
   ]
 }
