@@ -135,24 +135,96 @@ body { font-size: 10pt; }
   font-size: 10pt;
   font-weight: 700;
 }
-.search-field input, .category-field select {
+.search-control {
+  position: relative;
+  display: flex;
+  align-items: center;
   width: 100%;
   min-height: 48px;
-  padding: 0 15px;
+  padding: 0 8px 0 17px;
   border: 1px solid #dce7ec;
-  border-radius: 12px;
-  outline: none;
-  color: var(--ink);
+  border-radius: 999px;
   background: #fff;
-  font: inherit;
-  font-size: 10pt;
   transition: border-color .2s, box-shadow .2s;
 }
-.search-field input::placeholder { color: #91a0a8; }
-.search-field input:focus, .category-field select:focus {
+.search-control:focus-within,
+.category-control:focus-within {
   border-color: var(--blue-soft);
   box-shadow: 0 0 0 3px rgba(77,141,186,.13);
 }
+.search-field input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 10pt;
+}
+.search-field input::placeholder { color: #91a0a8; }
+.search-field input::-webkit-search-cancel-button { display: none; }
+.search-field input:focus { outline: none; }
+.search-clear {
+  display: inline-flex;
+  flex: 0 0 30px;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  color: #607985;
+  background: #edf4f7;
+  font: inherit;
+  font-size: 21px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color .2s, background .2s;
+}
+.search-clear:hover { color: #fff; background: var(--blue); }
+.search-clear[hidden] { display: none; }
+.category-control {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #dce7ec;
+  border-radius: 999px;
+  background: #fff;
+  transition: border-color .2s, box-shadow .2s;
+}
+.category-control::after {
+  content: "";
+  position: absolute;
+  right: 19px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  border-right: 1.7px solid #607985;
+  border-bottom: 1.7px solid #607985;
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+.category-field select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0 42px 0 17px;
+  border: 0;
+  border-radius: 999px;
+  outline: none;
+  appearance: none;
+  color: var(--ink);
+  background: transparent;
+  font: inherit;
+  font-size: 10pt;
+  cursor: pointer;
+}
+.category-field select:focus { outline: none; }
 @media (max-width: 540px) {
   .catalog-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
 }
