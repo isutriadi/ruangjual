@@ -228,3 +228,9 @@ body { font-size: 10pt; }
 @media (max-width: 540px) {
   .catalog-filters { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 20px; }
 }
+
+/* Language selector */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.language-picker { display: inline-flex; align-items: center; margin-left: auto; }
+.language-picker select { min-height: 38px; padding: 0 12px; border: 1px solid #dce8ed; border-radius: 999px; color: var(--blue); background: #fff; font: inherit; font-size: 10pt; font-weight: 700; cursor: pointer; }
+@media (max-width: 540px) { .language-picker { margin-left: auto; margin-right: 12px; } }
