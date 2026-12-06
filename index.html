@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/style.css?v=20261206160000">
+  <link rel="stylesheet" href="assets/css/style.css?v=20261206200000">
 </head>
 <body>
   <header class="site-header">
@@ -22,7 +22,6 @@
         <a class="nav-link active" href="#katalog" data-i18n="navCatalog">Katalog</a>
         <a class="nav-link" href="#tentang" data-i18n="navAbout">Tentang</a>
       </nav>
-      <a class="header-cta" href="#katalog"><span data-i18n="headerExplore">Jelajahi produk</span> <span aria-hidden="true">↗</span></a>
       <label class="language-picker"><span class="sr-only" data-i18n="languageLabel">Bahasa</span><select id="languageSelect" aria-label="Bahasa" data-i18n-aria-label="languageLabel"><option value="id">ID</option><option value="en">EN</option></select></label>
       <button class="menu-toggle" id="menuToggle" aria-label="Buka navigasi" data-i18n-aria-label="menuToggle" aria-expanded="false">☰</button>
     </div>
@@ -63,9 +62,7 @@
         </div>
         <div class="category-field">
           <label for="categoryFilter" data-i18n="categoryLabel">Kategori</label>
-          <select id="categoryFilter">
-            <option value="" data-i18n="allCategories">Semua kategori</option>
-          </select>
+          <select id="categoryFilter"><option value="" data-i18n="allCategories">Semua kategori</option></select>
         </div>
       </div>
       <div class="product-grid" id="productGrid" aria-live="polite">
@@ -74,11 +71,16 @@
       <nav class="pagination" id="pagination" aria-label="Navigasi halaman produk" data-i18n-aria-label="paginationLabel"></nav>
     </section>
 
-    <section class="about-band" id="tentang">
-      <div class="about-inner">
-        <span class="about-symbol">✳</span>
-        <div><span class="eyebrow" data-i18n="aboutEyebrow">MUDAH & PERSONAL</span><h2 data-i18n="aboutTitle">Sudah menemukan yang kamu suka?</h2><p data-i18n="aboutDescription">Tekan tombol pesan pada produk. Kami akan melanjutkan percakapan melalui WhatsApp.</p></div>
-        <a href="#katalog" class="about-button"><span data-i18n="aboutButton">Cari produk</span> <span aria-hidden="true">↗</span></a>
+    <section class="store-section section-wrap" id="tentang">
+      <div class="section-heading store-heading">
+        <div>
+          <span class="eyebrow" data-i18n="aboutEyebrow">TENTANG TOKO</span>
+          <h2 data-i18n="aboutTitle">Kenali toko kami.</h2>
+          <p class="section-description" data-i18n="aboutDescription">Informasi toko, kontak, dan lokasi.</p>
+        </div>
+      </div>
+      <div id="storeProfile" class="store-profile" aria-live="polite">
+        <div class="loading-state" data-i18n="loadingStore">Memuat informasi toko…</div>
       </div>
     </section>
   </main>
@@ -93,6 +95,6 @@
     <button class="dialog-close" id="dialogClose" aria-label="Tutup pratinjau" data-i18n-aria-label="closePreview">×</button>
     <div class="dialog-image-wrap"><img id="dialogImage" src="" alt=""><div class="dialog-caption"><span id="dialogName"></span><small data-i18n="previewCaption">PRATINJAU PRODUK</small></div></div>
   </dialog>
-  <script src="assets/js/app.js?v=20261206160000" defer></script>
+  <script src="assets/js/app.js?v=20261206200000" defer></script>
 </body>
 </html>
