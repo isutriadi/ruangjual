@@ -10,14 +10,14 @@ const productGrid = document.getElementById("productGrid");
 const pagination = document.getElementById("pagination");
 const productCount = document.getElementById("productCount");
 const productSearch = document.getElementById("productSearch");
-const categoryFilter = document.getElementById("categoryFilter");\nconst productSearch = document.getElementById("productSearch");\nconst categoryFilter = document.getElementById("categoryFilter");
+const categoryFilter = document.getElementById("categoryFilter");
 const imageDialog = document.getElementById("imageDialog");
 const dialogImage = document.getElementById("dialogImage");
 const dialogName = document.getElementById("dialogName");
 let products = [];
 let currentPage = 1;
 let searchQuery = "";
-let selectedCategory = "";\nlet searchQuery = "";\nlet selectedCategory = "";
+let selectedCategory = "";
 
 const formatPrice = (price) => new Intl.NumberFormat("id-ID", {
   style: "currency", currency: "IDR", maximumFractionDigits: 0
@@ -161,7 +161,9 @@ function renderProducts() {
   } else {
     visibleProducts.forEach((product) => productGrid.append(createProductCard(product)));
   }
-  productCount.textContent = filteredProducts.length === products.length\n    ? `${products.length} produk tersedia`\n    : `${filteredProducts.length} dari ${products.length} produk ditemukan`;
+  productCount.textContent = filteredProducts.length === products.length
+    ? `${products.length} produk tersedia`
+    : `${filteredProducts.length} dari ${products.length} produk ditemukan`;
   renderPagination(totalPages);
 }
 
@@ -180,17 +182,6 @@ async function init() {
     console.error(error);
   }
 }
-
-productSearch.addEventListener("input", () => {
-  searchQuery = productSearch.value;
-  currentPage = 1;
-  renderProducts();
-});
-categoryFilter.addEventListener("change", () => {
-  selectedCategory = categoryFilter.value;
-  currentPage = 1;
-  renderProducts();
-});
 
 productSearch.addEventListener("input", () => {
   searchQuery = productSearch.value;
