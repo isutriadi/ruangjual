@@ -1,5 +1,5 @@
 // Modul pencatatan pemesanan. Katalog dibaca dari JSON utama; pesanan disimpan lokal di browser.
-const ASSET_VERSION = "20261206170000";
+const ASSET_VERSION = "20261206183000";
 const PRODUCTS_URL = `../data/products.json?v=${ASSET_VERSION}`;
 const CONFIG_URL = `../data/store-config.json?v=${ASSET_VERSION}`;
 const STORAGE_KEY = "ruangjual.orders.v1";
