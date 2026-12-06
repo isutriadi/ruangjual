@@ -1,5 +1,5 @@
 // Application logic only. Store settings, profile and interface copy are loaded from JSON.
-const ASSET_VERSION = "20261206200000";
+const ASSET_VERSION = "20261206201500";
 const DATA_URLS = {
   config: `data/store-config.json?v=${ASSET_VERSION}`,
   translations: `data/translations.json?v=${ASSET_VERSION}`,
@@ -285,7 +285,7 @@ function renderStoreProfile() {
   details.append(contactTitle);
 
   appendProfileDetail(details, "⌖", t("storeAddress"), localized(storeProfile.address));
-  const phone = String(storeProfile.phone || "").trim();
+  const phone = String(storeConfig.store.whatsappNumber || "").trim();
   if (phone) {
     const phoneHref = `tel:${phone.replace(/[^\d+]/g, "")}`;
     appendProfileDetail(details, "☎", t("storePhone"), phone, phoneHref);
