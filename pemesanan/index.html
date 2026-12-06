@@ -9,8 +9,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/pemesanan.css?v=20261206183000">
-  <script src="assets/js/pemesanan.js?v=20261206183000" defer></script>
+  <link rel="stylesheet" href="assets/css/pemesanan.css?v=20261206200000">
+  <script src="assets/js/pemesanan.js?v=20261206200000" defer></script>
 </head>
 <body>
   <header class="topbar">
@@ -74,6 +74,16 @@
     </div>
     <footer class="page-footer"><span>Ruang Jual · Pencatatan Pemesanan</span><span>Data lokal pada perangkat ini</span></footer>
   </main>
+  <section id="detailOverlay" class="detail-overlay" hidden>
+    <div class="detail-backdrop" data-close-detail></div>
+    <article class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <header class="detail-heading"><div><span class="eyebrow">ORDER DETAIL</span><h2 id="detailTitle">Detail pesanan</h2><p id="detailMeta"></p></div><button id="closeDetail" class="detail-close" type="button" aria-label="Tutup detail">×</button></header>
+      <div id="detailContent" class="detail-content"></div>
+      <section class="detail-status"><div><span class="eyebrow">PEMBARUAN</span><h3>Status pesanan</h3></div><div class="detail-status-controls">
+        <select id="detailStatus" aria-label="Status pesanan"><option value="baru">Baru</option><option value="diproses">Diproses</option><option value="selesai">Selesai</option><option value="dibatalkan">Dibatalkan</option></select>
+        <button id="saveDetailStatus" class="button button-primary" type="button">Simpan status</button></div></section>
+    </article>
+  </section>
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
