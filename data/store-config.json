@@ -1,0 +1,30 @@
+{
+  "store": {
+    "name": "Ruang Jual",
+    "whatsappNumber": "628xxxxxxxxxx"
+  },
+  "catalog": {
+    "productsPerPage": 6
+  },
+  "localization": {
+    "defaultLanguage": "id",
+    "supportedLanguages": [
+      "id",
+      "en"
+    ],
+    "numberLocales": {
+      "id": "id-ID",
+      "en": "en-US"
+    }
+  },
+  "commerce": {
+    "currency": "IDR",
+    "whatsappMessage": {
+      "id": "Saya berminat dengan produk {product}.",
+      "en": "I'm interested in the {product} product."
+    }
+  },
+  "media": {
+    "fallbackImage": "https://placehold.co/800x600/eaf4f8/086288?text=Product+Image"
+  }
+}
