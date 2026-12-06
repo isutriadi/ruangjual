@@ -1,9 +1,9 @@
-// Samakan ASSET_VERSION dengan versi pada index.html setiap rilis.
-const ASSET_VERSION = "20261206174500";
-
-const STORE_CONFIG = {
-  whatsappNumber: "628xxxxxxxxxx", // Ganti dengan nomor WhatsApp toko, format internasional tanpa tanda +.
-  productsPerPage: 6
+// Application logic only. Store settings and interface copy are loaded from JSON.
+const ASSET_VERSION = "20261206183000";
+const DATA_URLS = {
+  config: `data/store-config.json?v=${ASSET_VERSION}`,
+  translations: `data/translations.json?v=${ASSET_VERSION}`,
+  products: `data/products.json?v=${ASSET_VERSION}`
 };
 
 const productGrid = document.getElementById("productGrid");
@@ -12,34 +12,82 @@ const productCount = document.getElementById("productCount");
 const productSearch = document.getElementById("productSearch");
 const clearSearch = document.getElementById("clearSearch");
 const categoryFilter = document.getElementById("categoryFilter");
+const languageSelect = document.getElementById("languageSelect");
 const imageDialog = document.getElementById("imageDialog");
 const dialogImage = document.getElementById("dialogImage");
 const dialogName = document.getElementById("dialogName");
+
+let storeConfig;
+let translations;
 let products = [];
+let currentLanguage = "id";
 let currentPage = 1;
 let searchQuery = "";
 let selectedCategory = "";
 
-const formatPrice = (price) => new Intl.NumberFormat("id-ID", {
-  style: "currency", currency: "IDR", maximumFractionDigits: 0
-}).format(price);
+const t = (key, values = {}) => {
+  let message = translations?.[currentLanguage]?.[key]
+    ?? translations?.[storeConfig?.localization?.defaultLanguage]?.[key]
+    ?? key;
+  Object.entries(values).forEach(([name, value]) => {
+    message = message.replaceAll(`{${name}}`, String(value));
+  });
+  return message;
+};
+
+const productText = (product, field) =>
+  product.i18n?.[currentLanguage]?.[field] ?? product[field] ?? "";
+
+const formatPrice = (price) => new Intl.NumberFormat(
+  storeConfig.localization.numberLocales[currentLanguage],
+  { style: "currency", currency: storeConfig.commerce.currency, maximumFractionDigits: 0 }
+).format(price);
+
+function applyTranslations() {
+  document.documentElement.lang = currentLanguage;
+  document.title = t("documentTitle");
+  document.getElementById("metaDescription").content = t("metaDescription");
+
+  document.querySelectorAll("[data-i18n]").forEach((element) => {
+    element.textContent = t(element.dataset.i18n);
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((element) => {
+    element.placeholder = t(element.dataset.i18nPlaceholder);
+  });
+  document.querySelectorAll("[data-i18n-aria-label]").forEach((element) => {
+    element.setAttribute("aria-label", t(element.dataset.i18nAriaLabel));
+  });
+  document.querySelectorAll("[data-i18n-title]").forEach((element) => {
+    element.title = t(element.dataset.i18nTitle);
+  });
+
+  populateCategoryFilter();
+  renderProducts();
+  if (imageDialog.open && dialogName.textContent) {
+    const product = products.find((item) => productText(item, "name") === dialogName.textContent
+      || item.name === dialogName.dataset.productName);
+    if (product) openImage(product);
+  }
+}
 
 function createProductCard(product) {
+  const nameText = productText(product, "name");
   const article = document.createElement("article");
   article.className = "product-card";
 
   const imageButton = document.createElement("button");
   imageButton.className = "product-image-button";
   imageButton.type = "button";
-  imageButton.setAttribute("aria-label", `Perbesar gambar ${product.name}`);
+  imageButton.setAttribute("aria-label", t("zoomImage", { product: nameText }));
 
   const image = document.createElement("img");
   image.src = product.thumbnail || product.image;
-  image.alt = product.name;
+  image.alt = nameText;
   image.loading = "lazy";
   image.addEventListener("error", () => {
-    image.src = "https://placehold.co/800x600/eaf4f8/086288?text=Product+Image";
+    image.src = storeConfig.media.fallbackImage;
   }, { once: true });
+
   const zoomHint = document.createElement("span");
   zoomHint.className = "zoom-hint";
   zoomHint.setAttribute("aria-hidden", "true");
@@ -51,13 +99,14 @@ function createProductCard(product) {
   info.className = "product-info";
   const category = document.createElement("span");
   category.className = "product-category";
-  category.textContent = product.category || "Produk pilihan";
+  category.textContent = productText(product, "category") || "—";
   const name = document.createElement("h3");
   name.className = "product-name";
-  name.textContent = product.name;
+  name.textContent = nameText;
   const description = document.createElement("p");
   description.className = "product-description";
-  description.textContent = product.description || "";
+  description.textContent = productText(product, "description");
+
   const bottom = document.createElement("div");
   bottom.className = "product-bottom";
   const price = document.createElement("span");
@@ -66,7 +115,7 @@ function createProductCard(product) {
   const order = document.createElement("button");
   order.className = "order-button";
   order.type = "button";
-  order.innerHTML = 'Pesan <span aria-hidden="true">↗</span>';
+  order.innerHTML = `${t("order")} <span aria-hidden="true">↗</span>`;
   order.addEventListener("click", () => orderOnWhatsApp(product));
   bottom.append(price, order);
   info.append(category, name, description, bottom);
@@ -76,18 +125,19 @@ function createProductCard(product) {
 
 function openImage(product) {
   dialogImage.src = product.image || product.thumbnail;
-  dialogImage.alt = product.name;
-  dialogName.textContent = product.name;
-  if (typeof imageDialog.showModal === "function") imageDialog.showModal();
+  dialogImage.alt = productText(product, "name");
+  dialogName.textContent = productText(product, "name");
+  dialogName.dataset.productName = product.name;
+  if (typeof imageDialog.showModal === "function" && !imageDialog.open) imageDialog.showModal();
 }
 
 function orderOnWhatsApp(product) {
-  const number = STORE_CONFIG.whatsappNumber.replace(/\D/g, "");
+  const number = String(storeConfig.store.whatsappNumber || "").replace(/\\D/g, "");
   if (!number || number.includes("xxxxxxxxxx")) {
-    alert("Nomor WhatsApp toko belum diatur. Silakan isi STORE_CONFIG.whatsappNumber di assets/js/app.js.");
+    alert(t("whatsappNotConfigured"));
     return;
   }
-  const message = `Saya berminat dengan produk ${product.name}.`;
+  const message = t("whatsappMessage", { product: productText(product, "name") });
   const url = `https://wa.me/${number}?text=${encodeURIComponent(message)}`;
   window.open(url, "_blank", "noopener,noreferrer");
 }
@@ -117,10 +167,10 @@ function renderPagination(totalPages) {
 }
 
 function getFilteredProducts() {
-  const query = searchQuery.trim().toLocaleLowerCase("id");
+  const query = searchQuery.trim().toLocaleLowerCase(currentLanguage);
   return products.filter((product) => {
-    const title = String(product.name || "").toLocaleLowerCase("id");
-    const description = String(product.description || "").toLocaleLowerCase("id");
+    const title = String(productText(product, "name")).toLocaleLowerCase(currentLanguage);
+    const description = String(productText(product, "description")).toLocaleLowerCase(currentLanguage);
     const matchesText = !query || title.includes(query) || description.includes(query);
     const matchesCategory = !selectedCategory || product.category === selectedCategory;
     return matchesText && matchesCategory;
@@ -128,60 +178,50 @@ function getFilteredProducts() {
 }
 
 function populateCategoryFilter() {
-  const categories = [...new Set(products
-    .map((product) => String(product.category || "").trim())
-    .filter(Boolean))]
-    .sort((a, b) => a.localeCompare(b, "id"));
+  const previousCategory = selectedCategory;
+  const categories = [...new Set(products.map((product) => product.category).filter(Boolean))]
+    .sort((a, b) => String(a).localeCompare(String(b), currentLanguage));
 
   categoryFilter.replaceChildren();
   const allOption = document.createElement("option");
   allOption.value = "";
-  allOption.textContent = "Semua kategori";
+  allOption.textContent = t("allCategories");
   categoryFilter.append(allOption);
 
-  categories.forEach((category) => {
+  categories.forEach((categoryValue) => {
     const option = document.createElement("option");
-    option.value = category;
-    option.textContent = category;
+    option.value = categoryValue;
+    const translatedProduct = products.find((product) => product.category === categoryValue);
+    option.textContent = translatedProduct?.i18n?.[currentLanguage]?.category || categoryValue;
     categoryFilter.append(option);
   });
+
+  selectedCategory = categories.includes(previousCategory) ? previousCategory : "";
+  categoryFilter.value = selectedCategory;
 }
 
 function renderProducts() {
   const filteredProducts = getFilteredProducts();
-  const totalPages = Math.ceil(filteredProducts.length / STORE_CONFIG.productsPerPage);
+  const perPage = Math.max(1, Number(storeConfig.catalog.productsPerPage) || 6);
+  const totalPages = Math.ceil(filteredProducts.length / perPage);
   currentPage = Math.min(currentPage, Math.max(totalPages, 1));
-  const start = (currentPage - 1) * STORE_CONFIG.productsPerPage;
-  const visibleProducts = filteredProducts.slice(start, start + STORE_CONFIG.productsPerPage);
+  const start = (currentPage - 1) * perPage;
+  const visibleProducts = filteredProducts.slice(start, start + perPage);
+
   productGrid.replaceChildren();
   if (!visibleProducts.length) {
     const empty = document.createElement("div");
     empty.className = "empty-state";
-    empty.textContent = "Tidak ada produk yang cocok. Coba kata kunci atau kategori lain.";
+    empty.textContent = t("noResults");
     productGrid.append(empty);
   } else {
     visibleProducts.forEach((product) => productGrid.append(createProductCard(product)));
   }
-  productCount.textContent = filteredProducts.length === products.length
-    ? `${products.length} produk tersedia`
-    : `${filteredProducts.length} dari ${products.length} produk ditemukan`;
-  renderPagination(totalPages);
-}
 
-async function init() {
-  document.getElementById("year").textContent = new Date().getFullYear();
-  try {
-    const response = await fetch(`data/products.json?v=${ASSET_VERSION}`);
-    if (!response.ok) throw new Error("Gagal mengambil data produk.");
-    const data = await response.json();
-    products = Array.isArray(data.products) ? data.products : [];
-    populateCategoryFilter();
-    renderProducts();
-  } catch (error) {
-    productGrid.innerHTML = '<div class="empty-state">Data produk belum dapat dimuat. Jalankan website melalui web server lokal, bukan membuka file HTML secara langsung.</div>';
-    productCount.textContent = "Data tidak tersedia";
-    console.error(error);
-  }
+  productCount.textContent = filteredProducts.length === products.length
+    ? t("productsAvailable", { count: products.length })
+    : t("productsFound", { found: filteredProducts.length, total: products.length });
+  renderPagination(totalPages);
 }
 
 function updateSearchResults() {
@@ -189,6 +229,35 @@ function updateSearchResults() {
   clearSearch.hidden = searchQuery.length === 0;
   currentPage = 1;
   renderProducts();
+}
+
+async function loadJson(url) {
+  const response = await fetch(url);
+  if (!response.ok) throw new Error(`Unable to load ${url}: ${response.status}`);
+  return response.json();
+}
+
+async function init() {
+  document.getElementById("year").textContent = new Date().getFullYear();
+  try {
+    [storeConfig, translations] = await Promise.all([
+      loadJson(DATA_URLS.config),
+      loadJson(DATA_URLS.translations)
+    ]);
+    currentLanguage = storeConfig.localization.defaultLanguage;
+    const requestedLanguage = new URLSearchParams(window.location.search).get("lang");
+    if (storeConfig.localization.supportedLanguages.includes(requestedLanguage)) {
+      currentLanguage = requestedLanguage;
+    }
+    languageSelect.value = currentLanguage;
+    const data = await loadJson(DATA_URLS.products);
+    products = Array.isArray(data.products) ? data.products : [];
+    applyTranslations();
+  } catch (error) {
+    productGrid.textContent = "Unable to load store data. Please check the JSON files and run this site through a web server.";
+    productCount.textContent = "Error";
+    console.error(error);
+  }
 }
 
 productSearch.addEventListener("input", updateSearchResults);
@@ -201,6 +270,11 @@ categoryFilter.addEventListener("change", () => {
   selectedCategory = categoryFilter.value;
   currentPage = 1;
   renderProducts();
+});
+languageSelect.addEventListener("change", () => {
+  currentLanguage = languageSelect.value;
+  currentPage = 1;
+  applyTranslations();
 });
 
 document.getElementById("dialogClose").addEventListener("click", () => imageDialog.close());
