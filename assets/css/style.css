@@ -95,7 +95,28 @@ h1 em, h2 em { color: var(--blue-soft); font-style: normal; }
 @media (max-width: 540px) {
   .header-cta { display: none; }.menu-toggle { display: block; }.main-nav { display: none; position: absolute; top: 68px; left: 0; right: 0; padding: 18px 22px; margin: 0; background: var(--cream); border-bottom: 1px solid var(--line); }.main-nav.open { display: flex; }
   .hero { display: block; padding: 50px 22px 25px; }.hero h1 { max-width: 420px; font-size: 43px; }.hero-art { height: 250px; margin: 4px 0 0; transform: scale(.82); }
-  .section-heading { align-items: start; flex-direction: column; gap: 15px; }.section-heading h2 { font-size: 32px; }.product-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px; }.product-image-button { height: 145px; }.product-info { padding: 12px; }.product-name { font-size: 13px; }.product-description { min-height: 55px; font-size: 10px; }.product-price { font-size: 13px; }.order-button { padding: 9px 10px; font-size: 10px; }.product-bottom { margin-top: 13px; }
+  .section-heading { align-items: start; flex-direction: column; gap: 15px; }.section-heading h2 { font-size: 32px; }.product-grid { grid-template-columns: minmax(0,1fr); gap: 16px; }.product-image-button { height: 210px; }.product-info { padding: 15px; }.product-name { font-size: 17px; }.product-description { min-height: 0; font-size: 13.34px; }.product-price { font-size: 15px; }.order-button { padding: 10px 14px; font-size: 13.34px; }.product-bottom { margin-top: 14px; flex-direction: row; align-items: center; }
   .about-inner { align-items: flex-start; flex-wrap: wrap; gap: 15px; padding: 30px 22px; }.about-symbol { width: 45px; height: 45px; flex-basis: 45px; }.about-inner > div { flex: 1; min-width: 200px; }.about-inner h2 { font-size: 19px; }.about-button { margin-left: 60px; }.site-footer { flex-wrap: wrap; padding: 22px; }.site-footer > span { order: 3; width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
+
+/* Accessibility: minimum text size is 10pt (approximately 13.34px). */
+body { font-size: 10pt; }
+.eyebrow,
+.art-card-back span,
+.art-card-front small,
+.art-note,
+.catalog-meta,
+.product-category,
+.product-description,
+.order-button,
+.page-button,
+.about-inner .eyebrow,
+.about-inner p,
+.about-button,
+.site-footer,
+.dialog-caption small,
+.header-cta,
+.nav-link {
+  font-size: max(10pt, 1em) !important;
+}
