@@ -1,5 +1,5 @@
 // Application logic only. Store settings and interface copy are loaded from JSON.
-const ASSET_VERSION = "20261206190000";
+const ASSET_VERSION = "20261206191500";
 const DATA_URLS = {
   config: `data/store-config.json?v=${ASSET_VERSION}`,
   translations: `data/translations.json?v=${ASSET_VERSION}`,
@@ -132,7 +132,7 @@ function openImage(product) {
 }
 
 function orderOnWhatsApp(product) {
-  const number = String(storeConfig.store.whatsappNumber || "").replace(/\\D/g, "");
+  const number = String(storeConfig.store.whatsappNumber || "").replace(/\D/g, "");
   if (!number || number.includes("xxxxxxxxxx")) {
     alert(t("whatsappNotConfigured"));
     return;
