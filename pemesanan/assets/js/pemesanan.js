@@ -1,5 +1,5 @@
 // Modul pencatatan pemesanan. Katalog dibaca dari JSON utama; pesanan disimpan lokal di browser.
-const ASSET_VERSION = "20261206183000";
+const ASSET_VERSION = "20261206200000";
 const PRODUCTS_URL = `../data/products.json?v=${ASSET_VERSION}`;
 const CONFIG_URL = `../data/store-config.json?v=${ASSET_VERSION}`;
 const STORAGE_KEY = "ruangjual.orders.v1";
@@ -14,6 +14,7 @@ let orders = [];
 let currency = "IDR";
 let draftItems = [];
 let toastTimer;
+let activeDetailId = null;
 
 function readOrders() {
   try {
@@ -202,10 +203,39 @@ function renderOrders() {
   });
 }
 function showDetails(order) {
-  const socials = Object.entries(order.socials||{}).filter(([,value])=>value).map(([key,value])=>`${({facebook:"Facebook",instagram:"Instagram",x:"X / Twitter",other:"Lainnya"})[key]}: ${value}`);
-  const items = (order.items||[]).map(item=>`• ${item.name} × ${item.quantity} — ${formatMoney(item.price*item.quantity)}`).join("\n");
-  const details = [`Pemesan: ${order.name}`,`Nomor HP: ${order.phone}`,`Alamat: ${order.address||"-"}`,...socials,`Status: ${statusLabel(order.status)}`,"", "Produk:",items,`\nTotal: ${formatMoney(order.total)}`,`\nCatatan: ${order.notes||"-"}`].join("\n");
-  window.alert(details);
+  activeDetailId = order.id;
+  $("detailTitle").textContent = order.name || "Detail pesanan";
+  $("detailMeta").textContent = (order.phone || "-") + " · " + formatDate(order.createdAt);
+  $("detailStatus").value = order.status || "baru";
+  const socials = Object.entries(order.socials || {}).filter(([, value]) => value).map(([key, value]) => '<div class="detail-field"><span>' + ({facebook:"Facebook",instagram:"Instagram",x:"X / Twitter",other:"Lainnya"}[key] || key) + '</span><strong>' + escapeText(value) + '</strong></div>').join("");
+  const items = (order.items || []).map(item => '<div class="detail-item"><div><strong>' + escapeText(item.name) + '</strong><span>' + (Number(item.quantity)||0) + " × " + formatMoney(item.price) + '</span></div><strong>' + formatMoney((Number(item.price)||0)*(Number(item.quantity)||0)) + '</strong></div>').join("");
+  $("detailContent").innerHTML = '<section class="detail-section"><h3>Informasi pemesan</h3><div class="detail-fields">' +
+    '<div class="detail-field"><span>Nama pemesan</span><strong>' + escapeText(order.name) + '</strong></div>' +
+    '<div class="detail-field"><span>Nomor HP / WhatsApp</span><strong>' + escapeText(order.phone) + '</strong></div>' +
+    '<div class="detail-field detail-field-wide"><span>Alamat</span><strong>' + escapeText(order.address || "-") + '</strong></div>' + socials +
+    '</div></section><section class="detail-section"><h3>Produk dipesan</h3><div class="detail-items">' + (items || '<p class="muted">Tidak ada rincian produk.</p>') + '</div>' +
+    '<div class="detail-total"><span>Total pesanan</span><strong>' + formatMoney(order.total) + '</strong></div></section>' +
+    '<section class="detail-section"><h3>Catatan tambahan</h3><p class="detail-notes">' + escapeText(order.notes || "Tidak ada catatan.") + '</p></section>';
+  $("detailOverlay").hidden = false;
+  document.body.classList.add("detail-open");
+  $("closeDetail").focus();
+}
+function closeDetails() {
+  $("detailOverlay").hidden = true;
+  document.body.classList.remove("detail-open");
+  activeDetailId = null;
+}
+function saveDetailStatus() {
+  const order = orders.find(item => item.id === activeDetailId);
+  if (!order) return closeDetails();
+  const previousStatus = order.status || "baru";
+  const nextStatus = $("detailStatus").value;
+  if (previousStatus === nextStatus) return notify("Status pesanan tidak berubah.");
+  order.status = nextStatus;
+  order.updatedAt = new Date().toISOString();
+  if (!persistOrders()) { order.status = previousStatus; return; }
+  renderOrders(); renderStats();
+  notify("Status pesanan berhasil diperbarui.");
 }
 function editOrder(id) {
   const order=orders.find(item=>item.id===id); if(!order)return;
@@ -261,4 +291,8 @@ $("resetForm").addEventListener("click",resetForm);
 $("orderSearch").addEventListener("input",renderOrders);
 $("statusFilter").addEventListener("change",renderOrders);
 $("clearOrderSearch").addEventListener("click",()=>{$("orderSearch").value="";renderOrders();$("orderSearch").focus();});
+$("closeDetail").addEventListener("click", closeDetails);
+$("detailOverlay").addEventListener("click", event => { if (event.target.matches("[data-close-detail]")) closeDetails(); });
+$("saveDetailStatus").addEventListener("click", saveDetailStatus);
+document.addEventListener("keydown", event => { if (event.key === "Escape" && !$("detailOverlay").hidden) closeDetails(); });
 init();
